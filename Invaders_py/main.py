@@ -2,12 +2,12 @@ import pygame
 import random
 
 #global vars
-w = 1500
-h = 800
-playerXY = [int(w * 0.45),  int(h * 0.7)]
+w = 1360
+h = 768
+playerXY = [int(w * 0.45),int(h * 0.5)]
 V = [0, 0, 1]
-buildingx = int(w * 0.5)
-buildingy = int(h * 0.5)
+buildingx = int(w * 0.25)
+buildingy = int(h * 0.25)
 
 enemyXY = [int(w * 0.45),  int(h * 0.2)]
 eV = [0, 0, 2]
@@ -26,13 +26,13 @@ def DrawBuilding(x, y, d1, d2):
     dx = x
     dy = y
     for i in range(0, 7):
+        screen.blit(stack1, (x + dx, y + dy))
         dx += d1
         dy += d2
-        screen.blit(stack1, (x+dx, y+dy))
     for i in range(0, 27):
+        screen.blit(stack2, (x + dx, y + dy))
         dx += d1
         dy += d2
-        screen.blit(stack2, (x + dx,  y + dy))
     screen.blit(stack3, (x + dx,  y + dy))
 
 
@@ -82,14 +82,14 @@ while gameOn:
         playerXY[0] = w - 73
     if playerXY[1] < 1:
         playerXY[1] = 1
-    if playerXY[1] > h-144:
-        playerXY[1] = h-144
+    if playerXY[1] > h-50:
+        playerXY[1] = h-50
 
     screen.fill((12, 15, 17))  #RGB
     playerXY = [playerXY[0]+V[0]*dt, playerXY[1]+V[1]*dt]
-    Player(playerXY[0], playerXY[1])
     Enemy(enemyXY[0],  enemyXY[1])
-    DrawBuilding(buildingx,  buildingy,  (buildingx-playerXY[0])/100,  (buildingy-playerXY[1])/100)
+    DrawBuilding(buildingx-20,  buildingy-20,  (buildingx-playerXY[0])/110,  (buildingy-playerXY[1])/80)
+    Player(playerXY[0], playerXY[1])
     #DrawBuilding(150,  280,  (150-playerXY[0])/100,  (280-playerXY[1])/100)
     #DrawBuilding(600,  80,  (500-playerXY[0])/100,  (80-playerXY[1])/100)
 
